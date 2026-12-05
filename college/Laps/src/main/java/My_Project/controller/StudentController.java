@@ -1,0 +1,51 @@
+package My_Project.controller;
+
+import My_Project.model.Student;
+
+import java.util.ArrayList;
+
+public class StudentController {
+    private ArrayList<Student> studentsList = new ArrayList<>();
+
+    public ArrayList<Student> getStudentsList() {
+        return studentsList;
+    }
+
+    public Student selectStudent(String name) {
+        Student tar;
+        for (Student indexLike : studentsList) {
+            if (name.equalsIgnoreCase(indexLike.getStudentName())) {
+                tar = indexLike;
+                return tar;
+            }
+        }
+        return null;
+    }
+
+    public void editInfo(Student tar, String nameUpdate, int ageUpdate, int statusUpdate) {
+        if (nameUpdate != null) {
+            tar.editStudentInfo(nameUpdate);
+        }
+        if (ageUpdate != 0) {
+            tar.editStudentInfo(ageUpdate);
+        }
+        if (statusUpdate != -1) {
+            if (statusUpdate == 1)
+                tar.editStudentInfo(true);
+            else
+                tar.editStudentInfo(false);
+        }
+    }
+
+    public Student selectStudent(int index) {
+        return studentsList.get(index);
+    }
+
+    public void updateStudentGrade(Student tar, String subject, float grade) {
+        if (tar != null)
+            tar.setGrade(grade, subject);
+        else
+            System.out.println("This student not int the system!!");
+    }
+}
+

@@ -1,0 +1,16 @@
+package org.college_labs.StaticKeyword.CounterClass;
+
+public class Counter {
+    // Static variable to keep track of the count of instances
+    private static int count = 0;
+
+    // Constructor increments the static variable count
+    public Counter() {
+        count++;
+    }
+
+    // Static method to get the value of count
+    public static int getCount() {
+        return count;
+    }
+}
