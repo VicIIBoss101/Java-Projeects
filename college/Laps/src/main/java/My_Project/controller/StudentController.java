@@ -23,6 +23,8 @@ public class StudentController {
     }
 
     public void editInfo(Student tar, String nameUpdate, int ageUpdate, int statusUpdate) {
+        if (tar == null) return;
+
         if (nameUpdate != null) {
             tar.editStudentInfo(nameUpdate);
         }
@@ -48,4 +50,3 @@ public class StudentController {
             System.out.println("This student not int the system!!");
     }
 }
-

@@ -1,4 +1,4 @@
-package My_Project.controller;
+package My_Project.controller.view;
 
 public class ViewerController {
 
