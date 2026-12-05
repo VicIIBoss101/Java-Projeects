@@ -6,9 +6,15 @@ import java.util.ArrayList;
 
 public class StudentController {
     private ArrayList<Student> studentsList = new ArrayList<>();
+    private ArrayList<Student> appending = new ArrayList<>();
 
     public ArrayList<Student> getStudentsList() {
         return studentsList;
+    }
+
+    public void signNewStudent(String name, int age) {
+        Student newSt = new Student(name, age);
+        appending.add(newSt);
     }
 
     public Student selectStudent(String name) {
