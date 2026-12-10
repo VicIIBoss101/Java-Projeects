@@ -1,11 +1,15 @@
 package My_Project.controller;
 
+import My_Project.controller.view.ViewerController;
 import My_Project.model.Student;
+import My_Project.model.Subject;
 
 import java.util.ArrayList;
 
 public class StudentController {
-    private ArrayList<Student> studentsList = new ArrayList<>();
+    private static ArrayList<Student> studentsList = new ArrayList<>();
+    private static ArrayList<Subject> studentGrades = new ArrayList<>();
+
     private ArrayList<Student> appending = new ArrayList<>();
 
     public ArrayList<Student> getStudentsList() {
@@ -15,6 +19,10 @@ public class StudentController {
     public void signNewStudent(String name, int age) {
         Student newSt = new Student(name, age);
         appending.add(newSt);
+    }
+
+    public void assignNewStudent(Student newSt) {
+        studentsList.add(newSt);
     }
 
     public Student selectStudent(String name) {
@@ -66,7 +74,11 @@ public class StudentController {
         else
             return "Failed";
     }
-    public void printAllStudents(ArrayList<Student> stList) {
 
+    public void printAllStudents() {
+        ViewerController.printStudentsBasicInfo(studentsList);
+    }
+    public void printStudentsGrades(){
+        ViewerController.printStudentsGrades(studentsList);
     }
 }

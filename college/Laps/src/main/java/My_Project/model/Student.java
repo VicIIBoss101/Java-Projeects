@@ -4,7 +4,9 @@ import java.util.ArrayList;
 
 public class Student {
     private static String regYear;
+    private static int IDCounter = 100;
     ArrayList<Subject> subjects = new ArrayList<>();
+    private int ID;
     private String name;
     private int age;
     private boolean status = false;
@@ -13,6 +15,9 @@ public class Student {
     public Student(String name, int age) {
         this.name = name;
         this.age = age;
+
+        this.ID = IDCounter + 1;
+        IDCounter += 1;
     }
 
     public Student(String name, int age, String regYear, boolean status) {
@@ -47,11 +52,23 @@ public class Student {
         return name;
     }
 
-    public void printInfo() {
-        System.out.println("Name: " + name + "\ngrade");
-        stgr.getGrades();
+    public int getID() {
+        return ID;
+    }
 
+    public int getAge() {
+        return age;
+    }
+
+    public boolean getStatus() {
+        return status;
     }
 
 
+    public float getGrade(int index) {
+        if (index >= 0 && index < stgr.getGradesSize()) {
+            return stgr.getGrades(index);
+        }
+        return -1f;
+    }
 }

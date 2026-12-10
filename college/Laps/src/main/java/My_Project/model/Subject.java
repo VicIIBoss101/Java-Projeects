@@ -10,10 +10,27 @@ public class Subject {
 
 
     public Subject() {
-        subjectsName.add("OOP");
-        for (int i = 0; i < subjectsName.size(); i++) {
+        for (int i = 0; i < 5; i++) {
+            subjectsName.add("No sub");
             subjectsGrades.add(0.0f);
         }
+    }
+
+    public static String getStudyYear() {
+        return studyYear;
+    }
+
+    public static int getNumberOfSubjects() {
+        if (numberOfSubjects == 0) {
+            int num = subjectsName.size();
+            return num;
+        } else {
+            return numberOfSubjects;
+        }
+    }
+
+    public static String[] getSubjectsArray() {
+        return subjectsName.toArray(new String[0]);
     }
 
     public void setCourse(String studyYear, int subNum) {
@@ -33,10 +50,12 @@ public class Subject {
     }
 
 
-    public void getGrades() {
-        for (int i = 0; i < subjectsName.size() - 1; i++) {
-            System.out.println(subjectsName.get(i) + ": " + subjectsGrades.get(i));
-        }
+
+    public float getGrades(int index) {
+        return subjectsGrades.get(index);
+    }
+    public int getGradesSize(){
+        return subjectsGrades.size();
     }
 
 }
