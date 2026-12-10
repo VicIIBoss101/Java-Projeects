@@ -9,6 +9,7 @@ public class ViewerController {
 
     public static void mainSystemMenu() {
         String[] menu = {"Student mode", "Teacher mode", "Manager mode"};
+        printMenu(menu, " Main Menu ");
     }
 
     public static void studentSearchMenu() {
@@ -17,6 +18,17 @@ public class ViewerController {
 
     public static void studentMainMenu() {
         String[] menu = {"Show your grades", "Show Your information", "check if you pass"};
+    }
+
+    public static void printMenu(String[] menuOption, String menuName) {
+        System.out.println();
+        int border = menuName.length();
+        System.out.println("=".repeat(border) + menuName + "=".repeat(border));
+        for (int i = 0; i < menuOption.length; i++) {
+            System.out.println((i + 1) + ". " + menuOption[i]);
+        }
+        System.out.println("=".repeat(border *3));
+
     }
 
     // print method
