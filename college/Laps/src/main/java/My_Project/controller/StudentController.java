@@ -38,10 +38,8 @@ public class StudentController {
             tar.editStudentInfo(ageUpdate);
         }
         if (statusUpdate != -1) {
-            if (statusUpdate == 1)
-                tar.editStudentInfo(true);
-            else
-                tar.editStudentInfo(false);
+            if (statusUpdate == 1) tar.editStudentInfo(true);
+            else tar.editStudentInfo(false);
         }
     }
 
@@ -50,9 +48,25 @@ public class StudentController {
     }
 
     public void updateStudentGrade(Student tar, String subject, float grade) {
-        if (tar != null)
-            tar.setGrade(grade, subject);
+        if (tar != null) tar.setGrade(grade, subject);
+        else System.out.println("This student not int the system!!");
+    }
+
+    public String studentEvaluation(float grade) {
+        if (grade >= 90)
+            return "Excellent";
+        if (grade >= 80)
+            return "Very Good";
+        if (grade >= 70)
+            return "Good";
+        if (grade >= 60)
+            return "average";
+        if (grade >= 50)
+            return "Acceptable";
         else
-            System.out.println("This student not int the system!!");
+            return "Failed";
+    }
+    public void printAllStudents(ArrayList<Student> stList) {
+
     }
 }

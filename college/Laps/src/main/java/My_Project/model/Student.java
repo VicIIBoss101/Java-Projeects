@@ -52,4 +52,6 @@ public class Student {
         stgr.getGrades();
 
     }
+
+
 }

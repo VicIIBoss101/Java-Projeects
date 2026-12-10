@@ -8,5 +8,4 @@ public class Main {
         st.printInfo();
         st2.printInfo();
     }
-
 }
