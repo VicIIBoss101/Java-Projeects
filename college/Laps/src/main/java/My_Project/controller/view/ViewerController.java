@@ -8,32 +8,42 @@ import java.util.ArrayList;
 public class ViewerController {
 
     public static void mainSystemMenu() {
-        String[] menu = {"Student mode", "Teacher mode", "Manager mode"};
+        String[] menu = {"Student mode", "Teacher mode", "Manager mode", "Exit"};
         printMenu(menu, " Main Menu ");
     }
 
     public static void studentSearchMenu() {
-        String[] menu = {"search by name", "search by id", "Apply in the system"};
+        String[] menu = {"search by name", "search by id", "Back"};
+        printMenu(menu, " Search For Student ");
     }
 
     public static void studentMainMenu() {
         String[] menu = {"Show your grades", "Show Your information", "check if you pass"};
+        printMenu(menu, " Student Main Menu ");
     }
 
-    public static void printMenu(String[] menuOption, String menuName) {
+    public static void teachMainMenu() {
+        String[] menu = {"Show All Students", "Show Specific Student", "Edit Student Grades", "Exit"};
+        printMenu(menu, " Teacher Menu ");
+    }
+
+    public static void teacherOptionMenu() {
+        String[] menu = {"Show All Students", ""};
+    }
+
+    private static void printMenu(String[] menuOption, String menuName) {
         System.out.println();
         int border = menuName.length();
         System.out.println("=".repeat(border) + menuName + "=".repeat(border));
         for (int i = 0; i < menuOption.length; i++) {
             System.out.println((i + 1) + ". " + menuOption[i]);
         }
-        System.out.println("=".repeat(border *3));
-
+        System.out.println("=".repeat(border * 3));
     }
 
     // print method
     //==================================
-    public static void printInfoTable(String[] headers, String[][] rows, int padding) {
+    private static void printInfoTable(String[] headers, String[][] rows, int padding) {
         // 1. حساب العرض المناسب لكل عمود (الأكبر بين العنوان وجميع الصفوف)
         int[] colWidths = getColumnWidths(headers, rows);
         String border = buildBorder(colWidths, padding);

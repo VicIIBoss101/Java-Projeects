@@ -8,7 +8,6 @@ import java.util.ArrayList;
 
 public class StudentController {
     private static ArrayList<Student> studentsList = new ArrayList<>();
-    private static ArrayList<Subject> studentGrades = new ArrayList<>();
 
     private ArrayList<Student> appending = new ArrayList<>();
 
@@ -36,7 +35,7 @@ public class StudentController {
         return null;
     }
 
-    public void editInfo(Student tar, String nameUpdate, int ageUpdate, int statusUpdate) {
+    public void editInfo(Student tar, String nameUpdate, int ageUpdate , int statusUpdate) {
         if (tar == null) return;
 
         if (nameUpdate != null) {
