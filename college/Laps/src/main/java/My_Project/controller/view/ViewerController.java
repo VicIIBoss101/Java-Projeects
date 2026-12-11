@@ -28,7 +28,7 @@ public class ViewerController {
     }
 
     public static void managerMenu() {
-        String[] menu = {"Show All Students", "Edit Student Info", "Set Academic Subjects", "Exit"};
+        String[] menu = {"Show All Students", "Edit Student Info", "Set Academic Subjects", "Add / Delete Student" , "Exit"};
         printMenu(menu, " Manager Menu ");
     }
 

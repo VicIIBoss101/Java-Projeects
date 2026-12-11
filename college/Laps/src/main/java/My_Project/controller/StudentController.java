@@ -2,6 +2,7 @@ package My_Project.controller;
 
 import My_Project.controller.view.ViewerController;
 import My_Project.model.Student;
+import My_Project.model.Subject;
 
 import java.util.ArrayList;
 
@@ -50,9 +51,10 @@ public class StudentController {
         if (ageUpdate != 0) {
             tar.editStudentInfo(ageUpdate);
         }
-        if (statusUpdate != -1) {
-            if (statusUpdate == 1) tar.editStudentInfo(true);
-            else tar.editStudentInfo(false);
+        if (statusUpdate == 0) {
+            tar.editStudentInfo(true);  // 1 -> Active
+        } else if (statusUpdate == 1) {
+            tar.editStudentInfo(false); // 2 -> Inactive
         }
     }
 
@@ -84,5 +86,8 @@ public class StudentController {
     public void printStudentsGrades() {
         ViewerController.printStudentsGrades(studentsList);
     }
-
+    public void setAcademicYear(String [] subs , String year){
+        Subject s = new Subject();
+        s.setAcademicYear(subs, year);
+    }
 }

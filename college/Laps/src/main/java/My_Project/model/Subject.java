@@ -4,15 +4,21 @@ import java.util.ArrayList;
 
 public class Subject {
     static int numberOfSubjects;
-    static ArrayList<String> subjectsName = new ArrayList<>();
+    static ArrayList<String> subjectsName = new ArrayList<>(5);
     private static String studyYear;
-    ArrayList<Float> subjectsGrades = new ArrayList<>();
 
+    static {
+        subjectsName.add("Math");
+        subjectsName.add("Java");
+        subjectsName.add("Database");
+        subjectsName.add("Networks");
+        subjectsName.add("OS");
+    }
+
+    ArrayList<Float> subjectsGrades = new ArrayList<>(1);
 
     public Subject() {
-        studyYear = "2027 - 2026";
-        for (int i = 0; i < 5; i++) {
-            subjectsName.add("Java Man");
+        for (int i = 0; i < subjectsName.size(); i++) {
             subjectsGrades.add(0.0f);
         }
     }
@@ -59,6 +65,16 @@ public class Subject {
 
     public int getGradesSize() {
         return subjectsGrades.size();
+    }
+
+    public void setAcademicYear(String[] subs, String year) {
+        studyYear = year;
+        subjectsName.clear();
+        subjectsGrades.clear();
+        for (String sub : subs) {
+            subjectsName.add(sub);
+            subjectsGrades.add(0.0f);
+        }
     }
 
 }
