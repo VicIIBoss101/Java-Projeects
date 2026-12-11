@@ -2,7 +2,6 @@ package My_Project.controller;
 
 import My_Project.controller.view.ViewerController;
 import My_Project.model.Student;
-import My_Project.model.Subject;
 
 import java.util.ArrayList;
 
@@ -24,18 +23,25 @@ public class StudentController {
         studentsList.add(newSt);
     }
 
-    public Student selectStudent(String name) {
-        Student tar;
-        for (Student indexLike : studentsList) {
-            if (name.equalsIgnoreCase(indexLike.getStudentName())) {
-                tar = indexLike;
-                return tar;
+    public Student searchStudent(String name, int Id) {
+        if (name != null) {
+            for (Student tar : studentsList) {
+                if (name.equalsIgnoreCase(tar.getStudentName())) {
+                    return tar;
+                }
+            }
+        }
+        if (Id != 0) {
+            for (Student tar : studentsList) {
+                if (Id == tar.getID()) {
+                    return tar;
+                }
             }
         }
         return null;
     }
 
-    public void editInfo(Student tar, String nameUpdate, int ageUpdate , int statusUpdate) {
+    public void editInfo(Student tar, String nameUpdate, int ageUpdate, int statusUpdate) {
         if (tar == null) return;
 
         if (nameUpdate != null) {
@@ -50,9 +56,6 @@ public class StudentController {
         }
     }
 
-    public Student selectStudent(int index) {
-        return studentsList.get(index);
-    }
 
     public void updateStudentGrade(Student tar, String subject, float grade) {
         if (tar != null) tar.setGrade(grade, subject);
@@ -77,7 +80,9 @@ public class StudentController {
     public void printAllStudents() {
         ViewerController.printStudentsBasicInfo(studentsList);
     }
-    public void printStudentsGrades(){
+
+    public void printStudentsGrades() {
         ViewerController.printStudentsGrades(studentsList);
     }
+
 }

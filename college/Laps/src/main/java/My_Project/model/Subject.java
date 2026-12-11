@@ -10,8 +10,9 @@ public class Subject {
 
 
     public Subject() {
+        studyYear = "2027 - 2026";
         for (int i = 0; i < 5; i++) {
-            subjectsName.add("No sub");
+            subjectsName.add("Java Man");
             subjectsGrades.add(0.0f);
         }
     }
@@ -41,7 +42,9 @@ public class Subject {
 
     public boolean setGrade(float grade, String subject) {
         for (int i = 0; i < subjectsName.size(); i++) {
-            if (subject.equalsIgnoreCase(subjectsName.get(i))) {
+            String tarSub = subjectsName.get(i).replace(" ", "");
+            subject = subject.replace(" ", "");
+            if (subject.equalsIgnoreCase(tarSub)) {
                 subjectsGrades.set(i, grade);
                 return true;
             }
@@ -50,11 +53,11 @@ public class Subject {
     }
 
 
-
     public float getGrades(int index) {
         return subjectsGrades.get(index);
     }
-    public int getGradesSize(){
+
+    public int getGradesSize() {
         return subjectsGrades.size();
     }
 

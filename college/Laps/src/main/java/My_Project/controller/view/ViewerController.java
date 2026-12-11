@@ -27,8 +27,9 @@ public class ViewerController {
         printMenu(menu, " Teacher Menu ");
     }
 
-    public static void teacherOptionMenu() {
-        String[] menu = {"Show All Students", ""};
+    public static void managerMenu() {
+        String[] menu = {"Show All Students", "Edit Student Info", "Set Academic Subjects", "Exit"};
+        printMenu(menu, " Manager Menu ");
     }
 
     private static void printMenu(String[] menuOption, String menuName) {
@@ -116,6 +117,19 @@ public class ViewerController {
         printInfoTable(headers, rows, 2);
     }
 
+    public static void printStudentsBasicInfo(Student tar) {
+        String[] headers = {"ID", "Name", "Age", "Academic Year", "Status"};
+        String[][] rows = new String[1][headers.length];
+
+        rows[0][0] = String.valueOf(tar.getID());
+        rows[0][1] = tar.getStudentName();
+        rows[0][2] = String.valueOf(tar.getAge());
+        rows[0][3] = Subject.getStudyYear(); // السنة الدراسية المشتركة
+        rows[0][4] = tar.getStatus() ? "Active" : "Inactive";
+
+        printInfoTable(headers, rows, 2);
+    }
+
     public static void printStudentsGrades(ArrayList<Student> stList) {
         int subCount = Subject.getNumberOfSubjects();
         String[] headers = new String[2 + subCount];
@@ -137,6 +151,29 @@ public class ViewerController {
                 rows[r][c + 2] = (grade >= 0) ? String.valueOf(grade) : "N/A";
             }
         }
+        printInfoTable(headers, rows, 2);
+    }
+
+    public static void printStudentsGrades(Student st) {
+        int subCount = Subject.getNumberOfSubjects();
+        String[] headers = new String[2 + subCount];
+        headers[0] = "ID";
+        headers[1] = "Name";
+        String[] temp = Subject.getSubjectsArray();
+
+        for (int i = 0; i < subCount; i++) {
+            headers[i + 2] = temp[i];
+        }
+        String[][] rows = new String[1][headers.length];
+
+        rows[0][0] = String.valueOf(st.getID());
+        rows[0][1] = st.getStudentName();
+
+        for (int c = 0; c < subCount; c++) {
+            float grade = st.getGrade(c); // حسب اسم دالتك لجلب الدرجة
+            rows[0][c + 2] = (grade >= 0) ? String.valueOf(grade) : "N/A";
+        }
+
         printInfoTable(headers, rows, 2);
     }
 
