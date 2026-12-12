@@ -89,10 +89,11 @@ public class ModeController {
     public static String readStr() {
         while (true) {
             String text = input.nextLine();
-            if (text != null && text.trim().length() > 0) {
+            if (text != null && !text.trim().isEmpty()) {
                 return text.trim();
             } else {
                 System.out.println("Please Enter Valid text!!");
+                System.out.print("Try Again: ");
             }
         }
     }

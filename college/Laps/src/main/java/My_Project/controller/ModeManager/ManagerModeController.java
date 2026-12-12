@@ -4,9 +4,9 @@ import My_Project.controller.view.ViewerController;
 import My_Project.model.Student;
 
 public class ManagerModeController {
-    private final int password = 4455;
 
     protected void start(int enteredPass) {
+        int password = 4455;
         if (enteredPass != password) {
             return;
         }
@@ -30,34 +30,9 @@ public class ManagerModeController {
                     break;
                 case 2:
                     Student tar = ModeController.searchStudent();
-                    String nameUpdate = null;
-                    int ageUpdate = 0;
-                    int statusUpdate;
-                    System.out.print("Enter Student Name / Enter 0 to skip\n: ");
-
-                    nameUpdate = ModeController.readStr();
-                    System.out.print("Enter Student Age / Enter 0 to skip\n: ");
-                    ageUpdate = ModeController.raedInt();
-                    System.out.print("Enter Student \n1. Active\n2. Inactive\n or Enter 0 to skip\n: ");
-                    statusUpdate = ModeController.raedInt();
-                    try {
-                        int tempInt = Integer.parseInt(nameUpdate);
-                        if (tempInt == 0) {
-                            nameUpdate = null;
-                        }
-                    } catch (NumberFormatException e) {
+                    if (tar != null) {
+                        editInfo(tar);
                     }
-
-                    if (statusUpdate == 1) {
-                        ModeController.stController.editInfo(tar, nameUpdate, ageUpdate, 0);
-                    } else if ((statusUpdate == 2)) {
-                        ModeController.stController.editInfo(tar, nameUpdate, ageUpdate, 1);
-                    } else {
-                        ModeController.stController.editInfo(tar, nameUpdate, ageUpdate, -1);
-                    }
-
-                    ModeController.stController.editInfo(tar, nameUpdate, ageUpdate, statusUpdate);
-                    ModeController.printBasicInfo(tar);
                     break;
                 case 3:
                     setAcademicYear();
@@ -78,7 +53,7 @@ public class ManagerModeController {
         System.out.println("1. Add new student\n2. Delete Student\n3. back");
         System.out.print("Enter your choice: ");
         int choice = ModeController.raedInt();
-        Student tar = null;
+        Student tar;
         if (choice == 1) {
             System.out.print("Enter Student Name: ");
             String name = ModeController.readStr();
@@ -86,28 +61,25 @@ public class ManagerModeController {
             int age = ModeController.raedInt();
             System.out.print("Enter Student \n1. Active\n2. Inactive : ");
             int status = ModeController.raedInt();
-            boolean addingTack = false;
+            boolean addingTack;
             if (status == 1) {
                 addingTack = ModeController.stController.addNewStudent(name, age, true);
             } else {
                 addingTack = ModeController.stController.addNewStudent(name, age, false);
             }
             System.out.println(addingTack ? "The new student added" : "Error while adding the new student!!");
+
         } else if (choice == 2) {
             tar = ModeController.searchStudent();
+            if (tar == null) return;
             ModeController.printBasicInfo(tar);
             System.out.println("Are You Sure want to delete this student?\n1. yes\n2.no");
             System.out.print("Enter Your choice:");
             int decide = ModeController.raedInt();
             if (decide == 1) {
                 boolean processTrack = ModeController.stController.deleteStudent(tar);
-                if (processTrack) {
-                    System.out.println("The Student removed form the system");
-                } else {
-                    System.out.println("Error while removing the student!!");
-                }
+                System.out.println(processTrack ? "The new student added" : "Error while adding the new student!!");
             }
-
         }
     }
 
@@ -121,6 +93,40 @@ public class ManagerModeController {
             System.out.println((i + 1) + ". Enter the subject name: ");
             subs[i] = ModeController.readStr();
         }
-        ModeController.stController.setAcademicYear(subs, year);
+        boolean setProgress = ModeController.stController.setAcademicYear(subs, year);
+        System.out.println(setProgress ? "Done !!" : "there is been error!!");
+    }
+
+    private void editInfo(Student tar) {
+
+        String nameUpdate;
+        int ageUpdate;
+        int statusUpdate;
+        System.out.print("Enter Student Name / Enter 0 to skip\n: ");
+
+        nameUpdate = ModeController.readStr();
+        System.out.print("Enter Student Age / Enter 0 to skip\n: ");
+        ageUpdate = ModeController.raedInt();
+        System.out.print("Enter Student \n1. Active\n2. Inactive\n or Enter 0 to skip\n: ");
+        statusUpdate = ModeController.raedInt();
+        try {
+            int tempInt = Integer.parseInt(nameUpdate);
+            if (tempInt == 0) {
+                nameUpdate = null;
+            }
+        } catch (NumberFormatException e) {
+        }
+
+        if (statusUpdate == 1) {
+            ModeController.stController.editInfo(tar, nameUpdate, ageUpdate, 0);
+        } else if ((statusUpdate == 2)) {
+            ModeController.stController.editInfo(tar, nameUpdate, ageUpdate, 1);
+        } else {
+            ModeController.stController.editInfo(tar, nameUpdate, ageUpdate, -1);
+        }
+
+        ModeController.stController.editInfo(tar, nameUpdate, ageUpdate, statusUpdate);
+        ModeController.printBasicInfo(tar);
     }
 }
+

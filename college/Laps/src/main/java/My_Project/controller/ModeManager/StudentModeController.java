@@ -11,8 +11,11 @@ public class StudentModeController {
             int decide = ModeController.raedInt();
             switch (decide) {
                 case 1:
+
                     Student tar = ModeController.searchStudent();
+                    if(tar != null){
                     signedIn(tar);
+                    }
                     break;
                 case 2:
                     return;

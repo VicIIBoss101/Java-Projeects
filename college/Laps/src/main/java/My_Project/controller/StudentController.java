@@ -87,9 +87,15 @@ public class StudentController {
         ViewerController.printStudentsGrades(studentsList);
     }
 
-    public void setAcademicYear(String[] subs, String year) {
+    public boolean setAcademicYear(String[] subs, String year) {
         Subject s = new Subject();
-        s.setAcademicYear(subs, year);
+        if (subs.length <= 2) {
+            System.out.println("The number of subjects at least 3!!");
+            return false;
+        } else {
+            s.setAcademicYear(subs, year);
+            return true;
+        }
     }
 
     public boolean addNewStudent(String name, int age, boolean status) {

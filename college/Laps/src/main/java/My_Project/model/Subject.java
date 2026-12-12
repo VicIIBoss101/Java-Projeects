@@ -30,8 +30,7 @@ public class Subject {
 
     public static int getNumberOfSubjects() {
         if (numberOfSubjects == 0) {
-            int num = subjectsName.size();
-            return num;
+            return subjectsName.size();
         } else {
             return numberOfSubjects;
         }
@@ -42,9 +41,9 @@ public class Subject {
     }
 
     public void setCourse(String studyYear, int subNum) {
-        this.subjectsName = new ArrayList<>(subNum);
+        subjectsName = new ArrayList<>(subNum);
         this.subjectsGrades = new ArrayList<>(subNum);
-        this.studyYear = studyYear;
+        Subject.studyYear = studyYear;
     }
 
     public boolean setGrade(float grade, String subject) {

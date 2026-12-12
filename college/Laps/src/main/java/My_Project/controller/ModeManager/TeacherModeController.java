@@ -24,17 +24,21 @@ public class TeacherModeController {
                     break;
                 case 2:
                     Student tar = ModeController.searchStudent();
-                    ModeController.printBasicInfo(tar);
-                    ModeController.printStudentGrades(tar);
+                    if(tar != null){
+                        ModeController.printBasicInfo(tar);
+                        ModeController.printStudentGrades(tar);
+                    }
                     break;
                 case 3:
                     Student editTar = ModeController.searchStudent();
-                    System.out.print("Enter subject Name: ");
-                    String tarSubject = ModeController.readStr();
-                    System.out.print("Enter The new Grade: ");
-                    float newGrade = ModeController.raedFloat();
-                    ModeController.stController.updateStudentGrade(editTar, tarSubject, newGrade);
-                    ModeController.printStudentGrades(editTar);
+                    if(editTar != null){
+                        System.out.print("Enter subject Name: ");
+                        String tarSubject = ModeController.readStr();
+                        System.out.print("Enter The new Grade: ");
+                        float newGrade = ModeController.raedFloat();
+                        ModeController.stController.updateStudentGrade(editTar, tarSubject, newGrade);
+                        ModeController.printStudentGrades(editTar);
+                    }
                     break;
                 case 4:
                     System.out.println("Back to Main menu");

@@ -15,16 +15,15 @@ public class Student {
     public Student(String name, int age) {
         this.name = name;
         this.age = age;
-
         this.ID = IDCounter + 1;
         IDCounter += 1;
     }
 
-    public Student(String name, int age,  boolean status) {
+    public Student(String name, int age, boolean status) {
         this(name, age);
         this.status = status;
         stgr = new Subject();
-        this.regYear = stgr.getAcademicYear();
+        regYear = stgr.getAcademicYear();
     }
 
     public void setGrade(float grade, String subject) {
