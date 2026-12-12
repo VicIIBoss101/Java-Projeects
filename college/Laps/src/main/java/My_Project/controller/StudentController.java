@@ -86,8 +86,30 @@ public class StudentController {
     public void printStudentsGrades() {
         ViewerController.printStudentsGrades(studentsList);
     }
-    public void setAcademicYear(String [] subs , String year){
+
+    public void setAcademicYear(String[] subs, String year) {
         Subject s = new Subject();
         s.setAcademicYear(subs, year);
     }
+
+    public boolean addNewStudent(String name, int age, boolean status) {
+        Student newSt = new Student(name, age, status);
+        try {
+            studentsList.add(newSt);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean deleteStudent(Student tarStudent) {
+        for (Student tar : studentsList) {
+            if (tar.getStudentName().equalsIgnoreCase(tarStudent.getStudentName())) {
+                studentsList.remove(tarStudent);
+                return true;
+            }
+        }
+        return false;
+    }
+
 }

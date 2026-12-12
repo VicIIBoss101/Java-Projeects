@@ -17,6 +17,10 @@ public class ModeController {
             int choice = raedInt();
 
             switch (choice) {
+                case 1:
+                    StudentModeController studentMode = new StudentModeController();
+                    studentMode.start();
+                    break;
                 case 2:
                     TeacherModeController teacherMode = new TeacherModeController();
                     teacherMode.start();

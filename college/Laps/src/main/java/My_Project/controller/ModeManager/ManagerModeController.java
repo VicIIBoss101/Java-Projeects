@@ -49,25 +49,65 @@ public class ManagerModeController {
                     }
 
                     if (statusUpdate == 1) {
-                        statusUpdate = 0;
+                        ModeController.stController.editInfo(tar, nameUpdate, ageUpdate, 0);
+                    } else if ((statusUpdate == 2)) {
+                        ModeController.stController.editInfo(tar, nameUpdate, ageUpdate, 1);
+                    } else {
+                        ModeController.stController.editInfo(tar, nameUpdate, ageUpdate, -1);
                     }
-                    if ((statusUpdate == 2)) {
-                        statusUpdate = 1;
-                    }
-                    if (statusUpdate > 1 || statusUpdate <= 0) {
-                        statusUpdate = -1;
-                    }
+
                     ModeController.stController.editInfo(tar, nameUpdate, ageUpdate, statusUpdate);
                     ModeController.printBasicInfo(tar);
                     break;
                 case 3:
                     setAcademicYear();
                     break;
-
+                case 4:
+                    addOrDeleteStudent();
+                    break;
+                case 5:
+                    return;
                 default:
                     System.out.println("Wrong choice entered!!");
                     break;
             }
+        }
+    }
+
+    private void addOrDeleteStudent() {
+        System.out.println("1. Add new student\n2. Delete Student\n3. back");
+        System.out.print("Enter your choice: ");
+        int choice = ModeController.raedInt();
+        Student tar = null;
+        if (choice == 1) {
+            System.out.print("Enter Student Name: ");
+            String name = ModeController.readStr();
+            System.out.print("Enter Student Age: ");
+            int age = ModeController.raedInt();
+            System.out.print("Enter Student \n1. Active\n2. Inactive : ");
+            int status = ModeController.raedInt();
+            boolean addingTack = false;
+            if (status == 1) {
+                addingTack = ModeController.stController.addNewStudent(name, age, true);
+            } else {
+                addingTack = ModeController.stController.addNewStudent(name, age, false);
+            }
+            System.out.println(addingTack ? "The new student added" : "Error while adding the new student!!");
+        } else if (choice == 2) {
+            tar = ModeController.searchStudent();
+            ModeController.printBasicInfo(tar);
+            System.out.println("Are You Sure want to delete this student?\n1. yes\n2.no");
+            System.out.print("Enter Your choice:");
+            int decide = ModeController.raedInt();
+            if (decide == 1) {
+                boolean processTrack = ModeController.stController.deleteStudent(tar);
+                if (processTrack) {
+                    System.out.println("The Student removed form the system");
+                } else {
+                    System.out.println("Error while removing the student!!");
+                }
+            }
+
         }
     }
 

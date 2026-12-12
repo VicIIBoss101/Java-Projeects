@@ -13,6 +13,7 @@ public class Subject {
         subjectsName.add("Database");
         subjectsName.add("Networks");
         subjectsName.add("OS");
+        studyYear = "2027 - 2026";
     }
 
     ArrayList<Float> subjectsGrades = new ArrayList<>(1);
@@ -77,4 +78,7 @@ public class Subject {
         }
     }
 
+    public String getAcademicYear() {
+        return studyYear;
+    }
 }

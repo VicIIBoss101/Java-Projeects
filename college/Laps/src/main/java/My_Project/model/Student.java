@@ -20,11 +20,11 @@ public class Student {
         IDCounter += 1;
     }
 
-    public Student(String name, int age, String regYear, boolean status) {
+    public Student(String name, int age,  boolean status) {
         this(name, age);
-        this.regYear = regYear;
         this.status = status;
         stgr = new Subject();
+        this.regYear = stgr.getAcademicYear();
     }
 
     public void setGrade(float grade, String subject) {

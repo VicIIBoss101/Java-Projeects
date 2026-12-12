@@ -17,9 +17,14 @@ public class ViewerController {
         printMenu(menu, " Search For Student ");
     }
 
-    public static void studentMainMenu() {
-        String[] menu = {"Show your grades", "Show Your information", "check if you pass"};
+    public static void studentStartMenu() {
+        String[] menu = {"Sign in", "Exit"};
         printMenu(menu, " Student Main Menu ");
+    }
+
+    public static void studentOptionMenu() {
+        String[] menu = {"Show your grades", "Show Your information", "check if you pass", "Back"};
+        printMenu(menu, " Student Menu ");
     }
 
     public static void teachMainMenu() {
@@ -28,7 +33,7 @@ public class ViewerController {
     }
 
     public static void managerMenu() {
-        String[] menu = {"Show All Students", "Edit Student Info", "Set Academic Subjects", "Add / Delete Student" , "Exit"};
+        String[] menu = {"Show All Students", "Edit Student Info", "Set Academic Subjects", "Add / Delete Student", "Exit"};
         printMenu(menu, " Manager Menu ");
     }
 
