@@ -18,9 +18,20 @@ public class Subject {
 
     ArrayList<Float> subjectsGrades = new ArrayList<>(1);
 
-    public Subject() {
-        for (int i = 0; i < subjectsName.size(); i++) {
-            subjectsGrades.add(0.0f);
+    {
+        subjectsGrades.add(77.3f);
+        subjectsGrades.add(88.3f);
+        subjectsGrades.add(85.3f);
+        subjectsGrades.add(95.3f);
+        subjectsGrades.add(78.6f);
+    }
+
+
+    public Subject(boolean isNew) {
+        if (isNew) {
+            for (int i = 0; i < subjectsName.size(); i++) {
+                subjectsGrades.set(i, 0.0f);
+            }
         }
     }
 

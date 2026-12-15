@@ -24,14 +24,14 @@ public class TeacherModeController {
                     break;
                 case 2:
                     Student tar = ModeController.searchStudent();
-                    if(tar != null){
+                    if (tar != null) {
                         ModeController.printBasicInfo(tar);
                         ModeController.printStudentGrades(tar);
                     }
                     break;
                 case 3:
                     Student editTar = ModeController.searchStudent();
-                    if(editTar != null){
+                    if (editTar != null) {
                         System.out.print("Enter subject Name: ");
                         String tarSubject = ModeController.readStr();
                         System.out.print("Enter The new Grade: ");

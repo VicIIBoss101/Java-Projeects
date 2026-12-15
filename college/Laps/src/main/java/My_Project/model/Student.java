@@ -19,10 +19,10 @@ public class Student {
         IDCounter += 1;
     }
 
-    public Student(String name, int age, boolean status) {
+    public Student(String name, int age, boolean status, boolean isNew) {
         this(name, age);
         this.status = status;
-        stgr = new Subject();
+        stgr = new Subject(isNew);
         regYear = stgr.getAcademicYear();
     }
 

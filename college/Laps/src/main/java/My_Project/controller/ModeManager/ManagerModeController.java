@@ -63,9 +63,9 @@ public class ManagerModeController {
             int status = ModeController.raedInt();
             boolean addingTack;
             if (status == 1) {
-                addingTack = ModeController.stController.addNewStudent(name, age, true);
+                addingTack = ModeController.stController.addNewStudent(name, age, true, true);
             } else {
-                addingTack = ModeController.stController.addNewStudent(name, age, false);
+                addingTack = ModeController.stController.addNewStudent(name, age, false, true);
             }
             System.out.println(addingTack ? "The new student added" : "Error while adding the new student!!");
 
@@ -78,7 +78,7 @@ public class ManagerModeController {
             int decide = ModeController.raedInt();
             if (decide == 1) {
                 boolean processTrack = ModeController.stController.deleteStudent(tar);
-                System.out.println(processTrack ? "The new student added" : "Error while adding the new student!!");
+                System.out.println(processTrack ? "The student removing" : "Error while removing the new student!!");
             }
         }
     }

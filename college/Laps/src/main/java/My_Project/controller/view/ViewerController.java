@@ -1,5 +1,6 @@
 package My_Project.controller.view;
 
+import My_Project.controller.ModeManager.ModeController;
 import My_Project.model.Student;
 import My_Project.model.Subject;
 
@@ -178,6 +179,39 @@ public class ViewerController {
             float grade = st.getGrade(c); // حسب اسم دالتك لجلب الدرجة
             rows[0][c + 2] = (grade >= 0) ? String.valueOf(grade) : "N/A";
         }
+
+        printInfoTable(headers, rows, 2);
+    }
+
+    public static void printEvaluation(Student st) {
+        int subCount = Subject.getNumberOfSubjects();
+        String[] headers = new String[4 + subCount];
+        headers[0] = "ID";
+        headers[1] = "Name";
+        headers[headers.length - 2] = "Pass/Fail";
+        headers[headers.length - 1] = "Evaluation";
+
+        String[] temp = Subject.getSubjectsArray();
+
+        for (int i = 0; i < subCount; i++) {
+            headers[i + 2] = temp[i];
+        }
+        String[][] rows = new String[1][headers.length];
+
+        rows[0][0] = String.valueOf(st.getID());
+        rows[0][1] = st.getStudentName();
+        float sum = 0;
+
+        for (int c = 0; c < subCount; c++) {
+            float grade = st.getGrade(c);
+            sum += grade;
+            rows[0][c + 2] = (grade >= 0) ? String.valueOf(grade) : "N/A";
+        }
+        float avg = sum / subCount;
+        String passFail = (avg >= 50) ? "Pass" : "Fail";
+
+        rows[0][rows[0].length - 1] = ModeController.stController.studentEvaluation(avg);
+        rows[0][rows[0].length - 2] = passFail;
 
         printInfoTable(headers, rows, 2);
     }

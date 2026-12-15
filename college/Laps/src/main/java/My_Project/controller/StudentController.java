@@ -12,7 +12,13 @@ public class StudentController {
     private ArrayList<Student> appending = new ArrayList<>();
 
     public ArrayList<Student> getStudentsList() {
-        return studentsList;
+        try {
+            return studentsList;
+
+        } catch (Exception e) {
+            System.out.println("The list is empty!!");
+            return null;
+        }
     }
 
     public void signNewStudent(String name, int age) {
@@ -80,15 +86,23 @@ public class StudentController {
     }
 
     public void printAllStudents() {
-        ViewerController.printStudentsBasicInfo(studentsList);
+        if (!(studentsList.isEmpty())) {
+            ViewerController.printStudentsBasicInfo(studentsList);
+        } else {
+            System.out.println("The list is empty!!");
+        }
     }
 
     public void printStudentsGrades() {
-        ViewerController.printStudentsGrades(studentsList);
+        if (!(studentsList.isEmpty())) {
+            ViewerController.printStudentsGrades(studentsList);
+        } else {
+            System.out.println("The list is empty!!");
+        }
     }
 
     public boolean setAcademicYear(String[] subs, String year) {
-        Subject s = new Subject();
+        Subject s = new Subject(true);
         if (subs.length <= 2) {
             System.out.println("The number of subjects at least 3!!");
             return false;
@@ -98,8 +112,8 @@ public class StudentController {
         }
     }
 
-    public boolean addNewStudent(String name, int age, boolean status) {
-        Student newSt = new Student(name, age, status);
+    public boolean addNewStudent(String name, int age, boolean status, boolean isNew) {
+        Student newSt = new Student(name, age, status, isNew);
         try {
             studentsList.add(newSt);
             return true;
@@ -117,5 +131,6 @@ public class StudentController {
         }
         return false;
     }
+
 
 }

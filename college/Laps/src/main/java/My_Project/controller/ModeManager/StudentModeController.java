@@ -13,8 +13,8 @@ public class StudentModeController {
                 case 1:
 
                     Student tar = ModeController.searchStudent();
-                    if(tar != null){
-                    signedIn(tar);
+                    if (tar != null) {
+                        signedIn(tar);
                     }
                     break;
                 case 2:
@@ -42,6 +42,7 @@ public class StudentModeController {
                     ModeController.printBasicInfo(signedStudent);
                     break;
                 case 3:
+                    checkPassFail(signedStudent);
                     break;
                 case 4:
                     return;
@@ -50,5 +51,9 @@ public class StudentModeController {
                     break;
             }
         }
+    }
+
+    private void checkPassFail(Student st) {
+        ViewerController.printEvaluation(st);
     }
 }
