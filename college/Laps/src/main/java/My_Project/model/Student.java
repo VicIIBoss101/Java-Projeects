@@ -5,6 +5,7 @@ import java.util.ArrayList;
 public class Student {
     private static String regYear;
     private static int IDCounter = 100;
+    private static int password = 001;
     ArrayList<Subject> subjects = new ArrayList<>();
     private int ID;
     private String name;
@@ -69,5 +70,11 @@ public class Student {
             return stgr.getGrades(index);
         }
         return -1f;
+    }
+
+    public void resetStudentGrades() {
+        if (stgr != null) {
+            stgr.resetGrades();
+        }
     }
 }

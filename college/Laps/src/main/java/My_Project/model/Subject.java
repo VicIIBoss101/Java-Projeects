@@ -91,4 +91,12 @@ public class Subject {
     public String getAcademicYear() {
         return studyYear;
     }
+
+    protected void resetGrades() {
+        subjectsGrades.clear();
+        for (int i = 0; i < subjectsName.size(); i++) {
+            subjectsGrades.add(0.0f);
+        }
+    }
 }
+

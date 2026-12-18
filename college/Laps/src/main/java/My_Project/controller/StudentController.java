@@ -1,5 +1,6 @@
 package My_Project.controller;
 
+import My_Project.controller.ModeManager.ModeController;
 import My_Project.controller.view.ViewerController;
 import My_Project.model.Student;
 import My_Project.model.Subject;
@@ -32,11 +33,31 @@ public class StudentController {
 
     public Student searchStudent(String name, int Id) {
         if (name != null) {
-            for (Student tar : studentsList) {
-                if (name.equalsIgnoreCase(tar.getStudentName())) {
-                    return tar;
+            ArrayList<Student> similarity = new ArrayList<>();
+            int length = name.length();
+            for (Student target : studentsList) {
+                String targetName = target.getStudentName();
+                int maxLength = Math.min(length, targetName.length());
+                if (name.equalsIgnoreCase(targetName.substring(0, maxLength))) {
+                    similarity.add(target);
                 }
             }
+            if (similarity.size() > 1) {
+                ViewerController.selectStudent(similarity);
+                System.out.print("\nThere are similar names\nEnter the number of the student: ");
+                while (true) {
+
+                    try {
+                        int index = ModeController.raedInt();
+                        return similarity.get(index - 1);
+
+                    } catch (Exception e) {
+                        System.out.println("Wrong number Entered!!");
+                        System.out.print("Try again: ");
+                    }
+                }
+            }
+
         }
         if (Id != 0) {
             for (Student tar : studentsList) {
@@ -46,6 +67,28 @@ public class StudentController {
             }
         }
         return null;
+    }
+
+    public ArrayList<Student> advancedSearch(String name, int iD) {
+        ArrayList<Student> similarity = new ArrayList<>();
+        if (name != null) {
+            int length = name.length();
+            for (Student target : studentsList) {
+                String targetName = target.getStudentName();
+                int maxLength = Math.min(length, targetName.length());
+                if (name.equalsIgnoreCase(targetName.substring(0, maxLength))) {
+                    similarity.add(target);
+                }
+            }
+        }
+        if (iD != 0) {
+            for (Student tar : studentsList) {
+                if (iD == tar.getID()) {
+                    similarity.add(tar);
+                }
+            }
+        }
+        return similarity;
     }
 
     public void editInfo(Student tar, String nameUpdate, int ageUpdate, int statusUpdate) {
@@ -108,6 +151,9 @@ public class StudentController {
             return false;
         } else {
             s.setAcademicYear(subs, year);
+            for (Student st : studentsList) {
+                st.resetStudentGrades();
+            }
             return true;
         }
     }

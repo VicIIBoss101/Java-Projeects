@@ -216,4 +216,16 @@ public class ViewerController {
         printInfoTable(headers, rows, 2);
     }
 
+    public static void selectStudent(ArrayList<Student> stList) {
+        String[] headers = {"NO.", "ID", "Name"};
+        String[][] rows = new String[stList.size()][headers.length];
+        for (int i = 0; i < stList.size(); i++) {
+            Student st = stList.get(i);
+            rows[i][0] = String.valueOf(i + 1);
+            rows[i][1] = String.valueOf(st.getID());
+            rows[i][2] = st.getStudentName();
+        }
+        printInfoTable(headers, rows, 2);
+    }
+
 }

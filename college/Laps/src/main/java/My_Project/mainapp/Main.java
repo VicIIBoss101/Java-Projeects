@@ -9,7 +9,7 @@ public class Main {
     public static void main(String[] args) {
         Student st = new Student("Ali Ahmed", 20, true, false);
         Student st2 = new Student("Sajad Ali", 22, true, false);
-        Student st3 = new Student("Hassan Abbas", 22, true, false);
+        Student st3 = new Student("Ali Abbas", 22, true, false);
         StudentController cont = new StudentController();
         cont.assignNewStudent(st);
         cont.assignNewStudent(st2);
