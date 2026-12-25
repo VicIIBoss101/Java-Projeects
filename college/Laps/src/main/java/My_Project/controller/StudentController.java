@@ -56,6 +56,8 @@ public class StudentController {
                         System.out.print("Try again: ");
                     }
                 }
+            } else if (similarity.size() == 1) {
+                return similarity.get(0);
             }
 
         }
